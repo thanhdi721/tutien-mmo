@@ -1,6 +1,6 @@
 # Vân Kiếm · Tĩnh Tâm Tu Luyện
 
-Game tu tiên treo máy V6 chạy trong trình duyệt. Mã nguồn HTML, CSS, JavaScript và toàn bộ hình PNG dùng trong game nằm trong `dist/`. Không cần cài thư viện hay biên dịch.
+Game tu tiên treo máy V7 chạy trong trình duyệt. Mã nguồn HTML, CSS, JavaScript và toàn bộ hình PNG dùng trong game nằm trong `dist/`. Không cần cài thư viện hay biên dịch.
 
 ## Chạy trên máy
 
@@ -13,4 +13,5 @@ Khi triển khai lên máy chủ tĩnh, chọn thư mục gốc là `dist/`. Ti�
 - `index.html`, `hud.css`, `idle.js`, `motion.js` — màn hình tu luyện và hoạt động.
 - `character.js`, `character.css` — nhân vật, chỉ số và vật phẩm.
 - `battle.js`, `fight.js`, `battle.css`, `tower.js` — giao chiến và phó bản.
+- `spirit.js` — hiệu ứng kỹ năng, linh thú và va chạm của bốn phái.
 - `frames5.js`, `paths.js`, `v5.css` — hoạt ảnh, môn phái và giao diện chiến đấu.
