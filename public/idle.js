@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('vi-VN'),box=$('dialog'),names=['Trang bị','Túi đồ','Công pháp','Phó bản','Đấu trường','Tông môn','Thông tin cá nhân','Hoạt động','Tu luyện','Nhiệm vụ ngày','Linh thú tầm bảo'];
 const key=window.gameKey,initial={start:Date.now(),spent:0,rewards:0,armor:1,book:1,trial:0,wins:0,sect:0,gifts:[],last:0};
 let state,ok=true,away=0,tab=-1,timeoutId,lastTick=-1;
-try{state=JSON.parse(localStorage.getItem(key))||window.newHero||initial}catch{ok=false;state=window.newHero||initial}
+try{state=window.online?window.newHero:JSON.parse(localStorage.getItem(key))||window.newHero||initial}catch{ok=false;state=window.newHero||initial}
 
 function daily(){state.blade??=0;state.amulet??=0;
  let today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
@@ -10,7 +10,7 @@ function daily(){state.blade??=0;state.amulet??=0;
 }
 
 let pulseAt=-10000;
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{ok=false}}
+function save(){if(window.online)return;try{localStorage.setItem(key,JSON.stringify(state))}catch{ok=false}}
 function toast(text){$('#toast').textContent=text;$('#toast').className='on';clearTimeout(timeoutId);timeoutId=setTimeout(()=>$('#toast').className='',3700)}
 let elapsed=0,tu=0,lv=0,power=0,coins=0,rank='';
 const gifts=[[0,50],[60,60],[300,120],[900,250],[3600,500]];
@@ -87,17 +87,18 @@ function paint(){if(hub())return renderHub();box.classList.remove("character");
  case 10:{
  const left=Math.max(0,Math.ceil(((s.returnAt||0)-Date.now())/1000));
  html=row('Linh thú','Bạch Hồ')+row('Địa điểm','Rừng Trúc')+row('Thời gian',left?'<span id="left">'+left+' giây</span>':s.returnAt?'Đã trở về':'60 giây')+'<p>Bạch Hồ sẽ tìm được từ 20 đến 50 linh thạch và 1 lông Bạch Hồ mỗi chuyến. Bạn vẫn tiếp tục tu luyện khi linh thú đi xa.</p>'+action('send',left?'Đang tìm bảo vật':s.returnAt?'Nhận bảo vật':'Phái Bạch Hồ',!!left);break}
- case 8:html=row('Cảnh giới',rank)+row('Tu vi',counter)+row('Tự đột phá sau',timer)+'<p>Mỗi giây hấp thu 1 tu vi. Đủ 2.000 tu vi, bạn tự tăng một tầng và nhận 300.000 lực chiến. Sau 9 tầng, bạn bước sang cảnh giới mới.</p><small>Có thể chuyển tab hoặc đóng trình duyệt. Hãy quay lại bằng cùng trình duyệt trên thiết bị này.</small>';break
+ case 8:html=row('Cảnh giới',rank)+row('Tu vi',counter)+row('Tự đột phá sau',timer)+'<p>Mỗi giây hấp thu 1 tu vi. Đủ 2.000 tu vi, bạn tự tăng một tầng và nhận 300.000 lực chiến. Sau 9 tầng, bạn bước sang cảnh giới mới.</p><small>Có thể chuyển tab hoặc đóng trình duyệt. '+(window.online?'Đăng nhập lại để tiếp tục trên thiết bị khác.':'Hãy quay lại bằng cùng trình duyệt trên thiết bị này.')+'</small>';break
  }
  $('#panel').innerHTML=html;
  box.dataset.tab=tab;
  if(tab>0&&tab<6){$('h2').style.setProperty('--x',tab%3*50+'%');$('h2').style.setProperty('--y',tab<3?'0%':'100%')}
 }
-function openPage(n){if(n===3||n===4)return Battle.open(n);tab=n;clearChoice();resetHub(n);box.classList.toggle("character",hub());$('#result').textContent='';if(!box.open)box.showModal();update(true);paint();$('#panel').scrollTop=0;if((n===1||n===0)&&matchMedia('(max-width:760px) and (orientation:portrait)').matches)$('#panel').scrollTop=$('.showcase').offsetHeight}
+function openPage(n){if(window.online&&n===4)return Battle.lobby();if(n===3||n===4)return Battle.open(n);tab=n;clearChoice();resetHub(n);box.classList.toggle("character",hub());$('#result').textContent='';if(!box.open)box.showModal();update(true);paint();$('#panel').scrollTop=0;if((n===1||n===0)&&matchMedia('(max-width:760px) and (orientation:portrait)').matches)$('#panel').scrollTop=$('.showcase').offsetHeight}
 document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>openPage(+el.dataset.page));
 $('#close').onclick=()=>box.close();box.onclick=e=>{let r=box.getBoundingClientRect();if(e.target===box&&(e.clientX<r.x||e.clientY<r.y||e.clientX>r.right||e.clientY>r.bottom))box.close()};
 $('#panel').onclick=e=>{
  let a=e.target.closest("button")?.dataset.do;if(!a)return;if(a.startsWith("hub:"))return hubAction(a.slice(4));
+ if(window.online&&a!=='gift')return Net.act({type:'daily',a,tab},msg=>{paint();$('#result').textContent=msg});
  update(true);let s=state,msg='';
 
  if(a.startsWith('mission')){
@@ -116,6 +117,6 @@ $('#panel').onclick=e=>{
 
 $('#touch').onclick=()=>{
  if(performance.now()-pulseAt<550)return;
- pulseAt=performance.now();daily();state.focus++;mark();update(true);
+ pulseAt=performance.now();if(window.online)return Net.act({type:"touch"},msg=>toast(msg||"Tụ khí · "+state.focus+"/5"));daily();state.focus++;mark();update(true);
  if(state.focus<=5)toast(state.focus===5?'Hoàn thành tụ khí · Nhận quà tại Nhiệm vụ':'Tụ khí · '+state.focus+' / 5');
 };

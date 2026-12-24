@@ -14,7 +14,7 @@ function applyStyle(){
  float.dataset.style=d.skin;float.innerHTML=art(d.worn[1])+art(d.worn[0]);
  $('#profile strong').title=hero9()
 }
-applyStyle();
+window.dress10=applyStyle;applyStyle();
 function open(i){page=i;selectedId=state.dao.worn[i]??0;look=state.dao.skin;render();if(!dlg.open)dlg.showModal()}
 $('#rail9').onclick=e=>{let btn=e.target.closest('button');if(btn)open(+btn.dataset.act.slice(3))};
 function row(a,b){return '<div class="row9"><span>'+a+'</span><b>'+b+'</b></div>'}
@@ -46,7 +46,17 @@ function spells(){
 function alchemy(){
  return '<div class="grid9"><div class="display9"><div class="halo9">'+art(3)+'</div><h3>Đan phòng</h3><p>Đan dược luyện xong sẽ dùng ngay.</p></div><div class="box9"><h4>Tụ Khí Đan</h4>'+row('Tu vi','+500')+action('potion','Luyện · 60 linh thạch','gold9')+'<h4>Trường Sinh Đan</h4>'+row('Sinh lực','+900.000')+action('life','Luyện · 2 tinh thạch')+'<h4>Luyện ngọc</h4>'+gem9.map((n,i)=>'<div class="gem9">'+art(12+i)+'<span>'+n+' ×'+state.dao.gems[i]+'</span>'+action('make'+i,'30 LT')+'</div>').join('')+'</div></div>'
 }
+let rankLoad=0;
 function ranking(){
+ if(window.online){
+  let current=++rankLoad;
+  Net.api('rank',{board}).then(data=>{
+   let target=dlg.querySelector('#onlineRanks');if(!target||current!==rankLoad)return;
+   const mine=data.rows.find(x=>x.self);
+   target.innerHTML=row('Hạng máy chủ',mine?'#'+mine.pos:'—')+data.rows.map(x=>'<div class="rank9 '+(x.self?'active9':'')+'"><b>'+x.pos+'</b>'+ability5(x.k,3)+'<span>'+Gate.safe(x.name)+'<small>'+paths5[x.k].short+(x.self?' · Bạn':'')+'</small></span><strong>'+(board?fmt(x.v):rating(x.v))+'</strong></div>').join('')
+  }).catch(e=>{let target=dlg.querySelector('#onlineRanks');if(target)target.textContent=e.message});
+  return '<div class="list9">'+['Lực chiến','Vượt tháp','Thắng PK'].map((n,i)=>action('board'+i,n,'alt9 '+(i===board?'active9':''))).join('')+'</div><div id="onlineRanks" class="box9">Đang tải bảng xếp hạng S1…</div>'
+ }
  const titles=['Lực chiến','Vượt tháp','Thắng PK'],rows=[];
  function add(s,self=false){
   if(!s?.dao)return;
@@ -61,6 +71,7 @@ function ranking(){
  return '<div class="list9">'+titles.map((n,i)=>action('board'+i,n,'alt9 '+(i===board?'active9':''))).join('')+'</div><div class="box9">'+row('Hạng của bạn','#'+(rows.findIndex(x=>x.self)+1))+'<p>Hồ sơ cùng trình duyệt'+(localOnly?'':' và đối thủ mô phỏng')+'.</p>'+action('toggle',localOnly?'Hiện đối thủ máy':'Chỉ nhân vật trên máy')+rows.map(({name,k,v,self,tag},i)=>'<div class="rank9 '+(self?'active9':'')+'"><b>'+(i+1)+'</b>'+ability5(k,3)+'<span>'+name+'<small>'+paths5[k].short+' · '+tag+'</small></span><strong>'+(board===0?rating(v):fmt(v))+'</strong></div>').join('')+'</div>'
 }
 function profile(){
+ if(window.online)return '<div class="box9"><h3>'+hero9()+'</h3>'+row('Máy chủ','Thiên giới · S1')+row('Môn phái',paths5[school5()].name)+row('Lực chiến',rating(power))+'<p>Tiến độ tự lưu trên máy chủ sau mỗi thao tác.</p>'+action('logout','Đăng xuất','gold9')+'</div>';
  return '<div class="box9"><h3>'+hero9()+'</h3>'+row('Hồ sơ',window.gameKey==='tinhTam_v1'?'Khách':'Tài khoản trên máy')+row('Môn phái',paths5[school5()].name)+row('Cảnh giới',rank)+row('Lực chiến',rating(power))+'<p>Tiến độ lưu tự động trong trình duyệt. PIN chỉ khóa giao diện đăng nhập trên máy. Xóa dữ liệu trang sẽ mất nhân vật.</p>'+action('logout','Đăng xuất / Đổi nhân vật','gold9')+'</div>'
 }
 function render(msg=''){
@@ -80,8 +91,9 @@ dlg.onclick=e=>{
   state.spent+=price;state.goods[1]-=ts;fn();changed=true;msg=note
  }
  if(a==='close')return dlg.close();
- if(a==='logout'){mark();location.reload();return}
+ if(a==='logout'){if(window.online)return Net.logout();mark();location.reload();return}
  if(a==='school'){dlg.close();$('#select5').click();return}
+ if(window.online&&/^(equip|plus|refine|set|out|wear|skill|potion|life|make)/.test(a))return Net.act({type:'forge',a,page,i,look},msg=>render(msg+(power!==old?' · Lực chiến '+(power>old?'+':'')+rating(power-old):'')));
  if(a.startsWith('tab')){dlg.querySelector('.body9').scrollTop=0;return open(n)}
  if(a.startsWith('pick'))selectedId=n;
  else if(a.startsWith('look'))look=n;

@@ -61,7 +61,7 @@ function inventory(){
  return '<div class="sort">'+['Tất cả','Trang bị','Vật phẩm'].map((x,i)=>btn('filter'+i,x,filter===i?'sel':'')).join('')+'<span>'+used()+' / 40</span></div><div class="cells">'+cells.join('')+'</div>'+(count?'':'<p>Chưa có vật phẩm trong nhóm này.</p>')+'<div class="tools">'+btn('auto','Mặc nhanh','primary')+btn('sort','Tách đồ yếu')+'</div><p class="note">Mũi tên xanh đánh dấu món tăng lực chiến. Chọn từng món để xem và thay đồ. Ấn và huy chương không chiếm ô.</p>'
 }
 function overview(){
- return '<div class="who"><img src="face.png" alt=""><div><strong>'+hero9()+'</strong><span>'+paths5[school5()].short+' · '+rank+'　·　Cấp '+(lv+1)+'</span></div></div><div class="soul">'+tile('Tu vi','<span id="now">'+fmt(tu)+' / 2.000</span>')+'<div class="soulbar"><i style="width:'+tu/20+'%"></i></div>'+tile('Đột phá sau','<span id="timer">'+timeStr(2000-tu)+'</span>')+'</div><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Lực chiến theo nguồn</h4>'+parts().map(([n,v])=>'<div class="source">'+n+'<span><i style="width:'+100*v/power+'%"></i></span><b>'+rating(v)+'</b></div>').join('')+'<div class="tools">'+btn('section1','Xem chỉ số')+btn('section2','Mở túi đồ','primary')+'</div>'
+ return '<div class="who"><span class="head10"></span><div><strong>'+hero9()+'</strong><span>'+paths5[school5()].short+' · '+rank+'　·　Cấp '+(lv+1)+'</span></div></div><div class="soul">'+tile('Tu vi','<span id="now">'+fmt(tu)+' / 2.000</span>')+'<div class="soulbar"><i style="width:'+tu/20+'%"></i></div>'+tile('Đột phá sau','<span id="timer">'+timeStr(2000-tu)+'</span>')+'</div><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Lực chiến theo nguồn</h4>'+parts().map(([n,v])=>'<div class="source">'+n+'<span><i style="width:'+100*v/power+'%"></i></span><b>'+rating(v)+'</b></div>').join('')+'<div class="tools">'+btn('section1','Xem chỉ số')+btn('section2','Mở túi đồ','primary')+'</div>'
 }
 function allStats(){
  return '<h4>Thuộc tính cơ bản</h4><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Thuộc tính nâng cao</h4><div class="dataGrid">'+stats().slice(4).map(r=>tile(...r)).join('')+'</div><h4>Hành trình</h4>'+tile('Tông môn',state.sect?'Thanh Vân Tông · Bậc '+state.sect:'Chưa gia nhập')+tile('Tháp Trấn Yêu','Đã qua '+state.trial+' tầng')+tile('Đấu trường',state.wins+' trận thắng')+tile('Thời gian tu luyện','<span id="age">'+timeStr(elapsed)+'</span>')+'<p class="note">Chỉ số được chốt khi vào trận. Linh lực dùng để thi triển kỹ năng. Kháng hiệu ứng giúp tránh choáng.</p>'
@@ -98,6 +98,10 @@ function syncHub(){if(!box.classList.contains('character'))return;$('#wallet').t
 function weak(){return spare().filter(g=>tierPower(g)<tierPower(equipped(state,g.kind))&&g.level===1&&g.tier<2)}
 function clearChoice(){selected=null;material=empty=-1;confirmMode=''}
 function hubAction(cmd){
+ if(window.online&&['equip','remove','auto','craft','upgrade','forge','use','accept'].includes(cmd))return Net.act({type:'hub',cmd,selected,material,empty,confirmMode},msg=>{
+   if(['remove','craft','accept','use'].includes(cmd))clearChoice();
+   renderHub();$('#result').textContent=msg
+ });
  update(true);
  let s=state,g=s.gear.find(x=>x.id===selected),before=power,msg='';
  const index=+cmd.replace(/\D/g,'');

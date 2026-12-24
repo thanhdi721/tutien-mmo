@@ -108,3 +108,16 @@ body:has(#gate9) main{visibility:hidden}
 #orbit9[data-style="3"] i{filter:drop-shadow(0 0 14px #ffd16d)}
 @media(max-width:390px) and (orientation:portrait){#rail9{top:51%;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#orbit9 i,.halo9 i{animation:none}}
+#gate9 .server10{font-size:14px;letter-spacing:2px;color:#98f4db;margin:0 0 14px}
+#portrait,.head10{background-image:var(--hero10);background-size:865% auto;background-position:50% 11%;background-repeat:no-repeat}
+.head10{display:block;width:64px;height:64px;border:2px solid #ffd37e;border-radius:50%;flex:none;filter:var(--costume)}
+.character .showcase{background:linear-gradient(#04162844,transparent 40%,#06141edd),var(--hero10) center center/cover}
+main:before{background-image:var(--hero10)}
+#spark{filter:hue-rotate(var(--tone10))}
+#lobby10{width:min(540px,94vw);max-height:90dvh;background:linear-gradient(135deg,#123f45,#061626);color:#fff4dd;text-align:center;padding:22px;overflow:auto}
+#lobby10 button{margin:6px 3px}
+#lobby10 h3{color:#ffdf9a;margin:8px 0 18px;font-size:26px}
+#lobby10 p{font:14px/1.5 system-ui;color:#bddbd7}
+#lobby10 .room10{display:flex;align-items:center;gap:12px;border-top:1px solid #efce8540;padding:7px;text-align:left}
+.room10 button{margin-left:auto!important}.room10 small{display:block;color:#a2f6df}
+#lobby10 b{color:#ffdb89;user-select:text}

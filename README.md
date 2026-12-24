@@ -1,25 +1,17 @@
-# Vân Kiếm · Tĩnh Tâm Tu Luyện
+# Vân Kiếm V10
 
-Game tu tiên treo máy V9 chạy trong trình duyệt. Mã nguồn HTML, CSS, JavaScript và hình PNG và WebP dùng trong game nằm trong `dist/`. Không cần cài thư viện hay biên dịch.
+Game tu tiên trên trình duyệt. Chạy từ thư mục gốc với Node.js 24, không cần cài thư viện ngoài.
 
-## Chạy trên máy
+```sh
+npm test
+npm start
+```
 
-Từ thư mục dự án, chạy `python3 -m http.server 8080 --bind 127.0.0.1 --directory dist` và mở http://127.0.0.1:8080/. Trên Windows có thể thay `python3` bằng `py`.
+Mở http://127.0.0.1:4173/ và chọn Đăng ký tài khoản. Dùng hai tab độc lập với hai đạo hiệu để thử Đấu trường. Một người tạo phòng PK, người còn lại mở danh sách rồi bấm So tài. Phòng chờ hết hạn sau 120 giây. Giữ trang mở để đồng bộ trận. Máy chủ xử lý các lệnh kỹ năng và tự đánh, quyết định kết quả và xếp hạng theo lực chiến, tầng và số trận thắng. Chơi khách dùng dữ liệu V9 trên máy riêng, không đưa vào bảng online.
 
-Khi triển khai lên máy chủ tĩnh, chọn thư mục gốc là `dist/`. Tiến độ lưu trong trình duyệt theo địa chỉ web. Đấu trường dùng đối thủ mô phỏng, chưa có máy chủ nhiều người chơi.
+## Triển khai
 
-## Mã nguồn
-
-- `index.html`, `hud.css`, `idle.js`, `motion.js` — màn hình tu luyện và hoạt động.
-- `character.js`, `character.css` — nhân vật, chỉ số và vật phẩm.
-- `battle.js`, `fight.js`, `battle.css`, `tower.js` — giao chiến và phó bản.
-- `spirit.js` — hiệu ứng kỹ năng, linh thú và va chạm của bốn phái.
-- `spirit0.webp` đến `spirit3.webp` — 12 tư thế mỗi linh thú. Chọn phái → Xem tuyệt kỹ để xem trước.
-- `frames5.js`, `paths.js`, `v5.css` — hoạt ảnh, môn phái và giao diện chiến đấu.
-
-## Cửu Thiên · V9
-
-- Chọn **Tiếp tục** để tải nhân vật khách V8, hoặc tạo hồ sơ mới với đạo hiệu và PIN 4–8 chữ số. Sử dụng localhost hoặc HTTPS để hỗ trợ Web Crypto. PIN chỉ khóa giao diện trên máy. Người có quyền truy cập bộ nhớ trình duyệt có thể đọc và thay đổi dữ liệu. Không dùng lại PIN quan trọng.
-- Dữ liệu gắn với từng origin và trình duyệt. Xóa dữ liệu trang sẽ xóa nhân vật. Bảng hạng so sánh các hồ sơ cùng trình duyệt với đối thủ máy tùy chọn.
-- `gate.js` quản lý hồ sơ và chọn phái. `dao.js` tính điểm và chỉ số bổ sung. `cultivation.js` cùng `cultivation.css` quản lý Tiên Các, kỹ năng, luyện đan, ngoại trang và xếp hạng.
-- Mỗi nhân vật nhận một lần 600 linh thạch, 12 tinh thạch và 6 ngọc khi vào V9. Tại Tiên Các, trang bị một món mỗi loại thần binh, pháp bảo và pháp khí. Mỗi món có 20 cấp cường hóa, 5 sao tinh luyện và 3 ô ngọc. Cấp kỹ năng lưu riêng theo phái.
+- server/node.js chạy HTTP và SQLite, tự áp dụng các tệp drizzle/*.sql theo thứ tự. Sao lưu .data/game.sqlite bằng công cụ backup SQLite. Giữ thư mục .data trên ổ đĩa bền vững. Dùng PORT để đổi cổng và npm start -- --host 0.0.0.0 để nghe trên mọi giao diện trong mạng thử nghiệm.
+- Khi mở ra Internet, đặt sau reverse proxy HTTPS, giới hạn lưu lượng, ghi đè CF-Connecting-IP bằng IP đã xác minh, chặn truy cập trực tiếp cổng Node. Phiên theo tab hết hạn sau 7 ngày. Chưa có khôi phục mật khẩu, kiểm thử tải lớn hay dọn lịch sử trận tự động.
+- npm run build tạo lại dist/client và dist/server/index.js từ public và server. Với Workers, gắn D1 tên DB, áp dụng SQL theo thứ tự một lần, gắn tài nguyên tĩnh ASSETS và chuyển /api/* cho Worker. Không dùng hosting chỉ hỗ trợ tệp tĩnh cho bản online.
+- build.mjs lấy các đoạn quy tắc từ mã client để máy chủ dùng chung công thức. Sau khi sửa public, chạy lại kiểm thử và khởi động lại máy chủ. tests/api.test.js dùng cơ sở dữ liệu trong bộ nhớ.

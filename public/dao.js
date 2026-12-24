@@ -27,4 +27,4 @@ function apply9(stats){
  ['atk','def','hp'].forEach((field,i)=>stats[field]+=points[i]*scales9[i]);
  return stats
 }
-function skillScale9(u,m){return u.i||!m?1:1+.05*state.dao.skills[u.k][m-1]}
+function skillScale9(u,m){if(u.learned&&m)return 1+.05*u.learned[m-1];return u.i||!m?1:1+.05*state.dao.skills[u.k][m-1]}

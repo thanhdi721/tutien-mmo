@@ -22,8 +22,9 @@ class Fight {
  request(m){if(!this.done&&this.allowed(this.units[0],m)){this.manual=m;return true}return false}
  chance(percent){return this.rng()*100<percent}
  choose(u,v){
-  if(!u.i&&this.manual){const m=this.manual;this.manual=0;if(this.allowed(u,m))return m}
-  if(!u.i&&!this.auto)return 0;
+  if(u.learned){if(u.nextSkill){const m=u.nextSkill;u.nextSkill=0;if(this.allowed(u,m))return m}if(!u.automatic)return 0}
+  if(!u.learned&&!u.i&&this.manual){const m=this.manual;this.manual=0;if(this.allowed(u,m))return m}
+  if(!u.learned&&!u.i&&!this.auto)return 0;
   if(u.hp<u.s.hp*.62&&this.allowed(u,2)&&(!u.i||!this.tower))return 2;
   if(u.k>=0&&this.time>2.3&&this.allowed(u,4)&&(u.k!==3||v.burn>this.time||!this.allowed(u,1)))return 4;
   if(this.time>3&&this.allowed(u,3))return 3;

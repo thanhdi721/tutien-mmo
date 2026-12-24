@@ -1,5 +1,5 @@
 (()=>{
-const art=$('#art'),stage=$('#stage'),spark=$('#spark'),fx=spark.getContext('2d'),image=new Image(),{sin,cos,PI,min,max,abs,pow}=Math,TAU=2*PI;
+let art=$('#art');const stage=$('#stage'),spark=$('#spark'),fx=spark.getContext('2d'),image=new Image(),{sin,cos,PI,min,max,abs,pow}=Math,TAU=2*PI;
 const W=1672,H=941;
 let render,scale,ready=false;
 function size(){
@@ -70,11 +70,19 @@ function softRig(c){
  return t=>{let b=sin(t*1.57);c.drawImage(image,0,0);left(-5*b,9*sin(1.87*t),2*b);right(5*b,9*sin(1.87*t+1),2*b);torso(0,-4.5*b,8*b,3*b);center(0,-7.8*b);hands(0,-7.5*sin(t*1.57-.6))}
 }
 image.onload=()=>{
+ if(render){const old=document.getElementById('art');const clone=old.cloneNode();old.replaceWith(clone);art=clone}
  let gl=art.getContext('webgl',{alpha:false,antialias:false,depth:false});
- try{render=gl?makeRig(gl):softRig(art.getContext('2d'))}catch(e){console.warn(e);let replacement=document.createElement('canvas');replacement.id='art';replacement.width=W;replacement.height=H;art.replaceWith(replacement);render=softRig(replacement.getContext('2d'))}
+ try{render=gl?makeRig(gl):softRig(art.getContext('2d'))}catch(e){console.warn(e);let replacement=document.createElement('canvas');replacement.id='art';replacement.width=W;replacement.height=H;art.replaceWith(replacement);art=replacement;render=softRig(replacement.getContext('2d'))}
  ready=true;
 };
-image.src='art.png';
+let shown=-1;
+ window.refresh10=()=>{
+  const k=school5();window.path10?.();if(k===shown)return;shown=k;
+  const url=k?'school'+k+'.webp':'art.png';
+  image.src=url;document.documentElement.style.setProperty('--hero10','url('+url+')');
+  document.documentElement.style.setProperty('--tone10',[0,-166,-118,91][k]+'deg')
+ };
+ window.refresh10();window.addEventListener('storage',window.refresh10);
 function sprite(stops){
  let el=document.createElement('canvas');el.width=el.height=128;let a=el.getContext('2d'),g=a.createRadialGradient(64,64,0,64,64,64);
  stops.forEach(([f,c])=>g.addColorStop(f,c));a.fillStyle=g;a.fillRect(0,0,128,128);return el

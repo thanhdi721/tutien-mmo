@@ -74,9 +74,11 @@ function setup5(){
   }
   animate(start)
  };
- $('#pick5').onclick=()=>{state.school=k;mark();update(true);refresh();dialog.close();toast('Môn phái · '+p.name)}
+ $('#pick5').onclick=()=>{
+ if(window.online)return Net.act({type:'school',k},msg=>{refresh();dialog.close();toast(msg)});
+ state.school=k;window.refresh10?.();mark();update(true);refresh();dialog.close();toast('Môn phái · '+p.name)}
  }
  button.onclick=()=>{show(school5());dialog.showModal()};
- refresh();window.addEventListener('storage',refresh)
+ window.path10=refresh;refresh();window.addEventListener('storage',refresh)
 }
 const avatars5=[0,1,2,3].map(i=>{let im=new Image();im.src='class'+i+'.png';return im});
