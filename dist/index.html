@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#112f31"><title>Vân Kiếm · Tĩnh Tâm Tu Luyện</title>
+<link rel="preload" href="art.png" as="image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09242b;color:#fff4d7;font:18px Georgia,'Times New Roman',serif;overflow:hidden;user-select:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #fff9b6;outline-offset:-4px}button:hover{filter:brightness(1.17)}button:active{filter:brightness(1.35)}
+main{position:fixed;inset:0;isolation:isolate;--nav:min(9.75vw,18dvh);--scale:min(1vw,1.79dvh)}
+main:before{content:"";position:absolute;inset:-35px;background:center/cover url(art.png);filter:blur(20px) brightness(.66);z-index:-2}
+#stage{position:absolute;left:50%;transform:translateX(-50%);top:0;overflow:visible;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}#art{background:center/100% 100% url(art.png)}
+#reward{position:absolute;left:65%;top:19%;font:bold italic clamp(19px,2.23vw,46px) Georgia;color:#edfff8;white-space:nowrap;text-shadow:0 1px 2px #005f53,0 0 4px #007f6d,0 0 12px #00ffbb,0 0 24px #2fffcf;will-change:transform,opacity;transform:rotate(-7deg)}
+#profile{position:absolute;left:max(1vw,env(safe-area-inset-left));top:1.4%;font-size:clamp(10px,var(--scale),25px);text-align:left;width:24.4em;height:8.55em;filter:drop-shadow(0 3px 5px #17110877)}
+#profile:before,#profile:after{content:"";position:absolute;inset:10% 0 10% 12%;clip-path:polygon(0 0,90% 0,92% 9%,95% 9%,96% 16%,100% 16%,90% 91%,86% 91%,84% 100%,0 100%);background:linear-gradient(120deg,#e39c49,#fff6b2,#c28539,#ffec98);z-index:-2}
+#profile:after{inset:calc(10% + 2px) 3px calc(10% + 2px) 12%;background:linear-gradient(115deg,#162627,#142f32f7);z-index:-1}
+#portrait{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;background:url(scene.png) 1.12% 1.58% /1169% auto;clip-path:circle(48%);border-radius:50%;outline:2px solid #ffdfa0;outline-offset:-5px}
+#profile strong,#rank,#mini{position:absolute;left:37%}#profile strong{top:15%;font-size:1.87em;text-shadow:1px 2px #432617}#rank{top:45%;font-weight:bold;font-size:1.23em;border:1px solid #f1c782;padding:.07em .67em;border-radius:40px;background:#081f26;white-space:nowrap}#mini{top:73%;width:48%;height:8%}
+nav{height:var(--nav);position:absolute;bottom:0;width:100%;background:url(scene.png) center bottom/100% 582% no-repeat;display:flex;box-shadow:0 -4px 18px #1e181843;border-top:1px solid #e5ba67}
+nav button{flex:1;position:relative;transition:background .2s}nav button:hover{background:linear-gradient(transparent,#ffe68136)}nav button:active{background:#fff3}nav button span,nav button i{display:none}
+#progress{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + .8vh);width:clamp(340px,45vw,900px);padding:.16em 3.9% .45em;background:linear-gradient(95deg,#112728fa,#193538fc,#0c2829fa);border-radius:40px;border:2px solid #ffdc8d;box-shadow:0 0 0 2px #734927,0 4px 12px #21130488,inset 0 0 0 2px #725638;text-shadow:0 2px 3px #000;font-size:clamp(16px,calc(var(--scale)*1.6),32px);font-weight:bold}
+#progress:before,#progress:after{content:'✦';color:#ffe6a2;position:absolute;top:50%;left:2%;transform:translateY(-50%);font-size:1.25em}#progress:after{left:auto;right:2%}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px}#rate{color:#ffde95;font-size:.93em}#count{font-variant-numeric:tabular-nums}meter{display:none}.track{display:block;background:#071b22;border:1px solid #eab967;height:.54em;border-radius:22px;overflow:hidden;margin-top:.06em}.track i{display:block;width:100%;height:100%;background:linear-gradient(#f6ffed,#42fff1 29%,#0ed7c8 73%,#29ede0);transform-origin:left;box-shadow:0 0 9px #2cfff4;border-radius:22px;transition:transform .25s}
+#toast{position:absolute;bottom:calc(var(--nav) + 12vh);left:50%;transform:translate(-50%,10px);background:#08282aed;border:1px solid #f2d592;padding:9px 21px;border-radius:30px;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;width:max-content;font-weight:bold}#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{color:#fff3d3;background:radial-gradient(ellipse at top,#205159,#0a252c 75%);border:2px solid #e8bb70;border-radius:22px;box-shadow:0 16px 60px #031516ad,inset 0 0 0 4px #13282b,inset 0 0 0 5px #b28c50;padding:24px;width:min(475px,95vw);max-height:91dvh;overflow:auto;font-size:18px}dialog::backdrop{background:#05161e70;backdrop-filter:blur(4px)}h2{margin:0 0 12px;text-align:center;color:#ffe1a0;font-size:27px}h2:before,h2:after{content:' ✧ ';font-size:.77em}#close{position:absolute;top:12px;right:14px;font:27px system-ui;width:38px;height:38px}#panel{line-height:1.45}#panel p{margin:12px 0}#panel b{color:#7df6de}#panel .line{border-bottom:1px solid #f3cd852e;padding:10px 0}#panel button{display:block;background:linear-gradient(#ffe2a1,#d79c49);color:#37250e;font-weight:bold;padding:10px 18px;border-radius:22px;border:1px solid #ffe9ac;margin:18px auto 2px}#panel button:disabled{filter:grayscale(.8);opacity:.7;cursor:default}#panel small{font:14px/1.4 system-ui;color:#cce5dd}#result{color:#ffe1a0;text-align:center;margin-top:12px}#result:empty{display:none}#wallet{text-align:center;color:#ffde94;border-block:1px solid #fdd99366;padding:7px;font-size:16px}
+@media(min-aspect-ratio: 21/10),(max-aspect-ratio: 6/5){
+ nav{background:linear-gradient(#173638,#0a252b);border:2px solid #ecc479;border-radius:14px 14px 0 0}
+ nav button{display:grid;place-content:center;justify-items:center;border-right:1px solid #ffda8a33;font-weight:bold}
+ nav button i{display:block;height:calc(var(--nav)*.65);aspect-ratio:1.35;background:url(scene.png) var(--pos) 93.9% /1194% auto;mask-image:radial-gradient(ellipse 64% 67%,black 70%,transparent 100%)}nav button span{display:block;font-size:clamp(13px,1.55vw,3.2vh)}
+}
+@media(max-aspect-ratio:3/2){main{--nav:11vw}#progress{width:54vw}}
+@media(max-aspect-ratio:1/1){
+ main{--nav:min(18dvh,36vw)}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button i{height:min(5.4dvh,11vw)}nav button span{font-size:clamp(13px,3.6vw,18px)}
+ #profile{font-size:clamp(9px,2.65vw,15px)}#progress{width:92%;font-size:clamp(16px,4.5vw,22px);padding:.4em 9% .6em;bottom:calc(var(--nav) + 1.6dvh)}#toast{bottom:calc(var(--nav) + 13dvh)}#reward{left:59%;top:25%}
+}
+@media(max-height:520px) and (orientation:landscape){#profile{font-size:8px}#progress{font-size:14px;padding-top:0;padding-bottom:4px}#toast{bottom:calc(var(--nav) + 14vh)}}
+</style><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="character.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="v5.css"></head>
+<body><main>
+<div id="stage"><canvas id="art"></canvas><canvas id="spark"></canvas><div id="reward">+1 Tu vi</div></div>
+<button id="profile" data-page="6" aria-label="Thông tin cá nhân"><span id="portrait"></span><b id="level"></b><strong>Thanh Dĩ</strong><span id="rank"></span><span id="stats"></span></button>
+<div id="events" role="group" aria-label="Hoạt động tu luyện"><button id="daily" data-page="9"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Nhiệm vụ</b></button><button id="hunt" data-page="10"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Tầm bảo</b><small hidden></small></button><button id="activity" data-page="7"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Hoạt động</b></button></div><button id="touch" aria-label="Tụ khí" title="Chạm để tụ khí"></button>
+<button id="progress" data-page="8"><span class="line"><span>Tu vi　<span id="count"></span></span><span id="rate">+1/giây</span></span><span class="track"><i></i></span></button>
+<nav></nav><div id="toast" role="status"></div></main>
+<dialog><button id="close" aria-label="Đóng">×</button><h2></h2><div id="wallet"></div><div id="panel"></div><div id="result" role="status"></div></dialog>
+<script src="frames5.js"></script><script src="paths.js"></script><script src="character.js"></script><script src="idle.js"></script><script src="motion.js"></script><script src="fight.js"></script><script src="tower.js"></script><script src="battle.js"></script></body></html>

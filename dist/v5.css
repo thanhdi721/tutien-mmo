@@ -1,0 +1,65 @@
+#select5{position:absolute;left:2.2%;top:calc(3% + clamp(98px,15.8vh,217px));display:flex;align-items:center;gap:.48em;font-size:clamp(14px,1.2vw,21px);background:linear-gradient(105deg,#0c3036f5,#0c1b2ced);border:1px solid #ffd68a;border-radius:40px;padding:3px 13px 3px 3px;box-shadow:0 3px 9px #0914217d;color:#fff2c7;font-weight:bold}
+.skillIcon5{display:block;background-image:url(abilities.png);background-size:400% 400%;border-radius:50%;width:2.15em;aspect-ratio:1;flex:none;border:1px solid #ffdb89}
+#schools5{width:min(900px,96vw);max-height:95dvh;background:linear-gradient(140deg,#061420,#17363e 56%,#091621);padding:20px 30px;color:#fff2d9}
+#schools5 h3{text-align:center;margin:0 0 15px;font-size:27px;color:#ffdf97}
+.exit5{position:absolute;top:15px;right:18px;font-size:28px}
+.tabs5{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabs5 button{display:flex;align-items:center;justify-content:center;gap:9px;color:#fff0cc;font-weight:bold;padding:8px 3px;font-size:clamp(13px,1.5vw,18px);border:1px solid #b997645c;background:#06142599;border-radius:8px}
+.tabs5 .selected{border-color:var(--color);box-shadow:0 0 12px color-mix(in srgb,var(--color) 22%,transparent),inset 0 0 19px color-mix(in srgb,var(--color) 23%,transparent)}
+.preview5{display:grid;grid-template-columns:40% 1fr;gap:14px;margin:16px 0;align-items:center}
+.portrait5{position:relative;isolation:isolate;background:radial-gradient(ellipse,color-mix(in srgb,var(--aura) 30%,transparent),transparent 68%);display:flex;justify-content:center;align-items:end;min-height:345px}
+.portrait5 canvas{position:relative;inset:auto;width:74%;height:auto;aspect-ratio:1;margin-bottom:45px;filter:drop-shadow(0 4px 10px #01050b88)}
+.portrait5 strong{position:absolute;bottom:1%;font-size:24px;color:var(--aura);text-shadow:0 2px 6px #010619}
+.spirit5{position:absolute;width:96%;aspect-ratio:1;top:-7%;background:url(summons.png) 0 0/200% 200%;animation:rise5 3.1s ease-in-out infinite;opacity:.87}
+@keyframes rise5{50%{transform:translateY(-9px);filter:brightness(1.16)}}
+.spell5{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f8db8b33;text-align:left}
+.spell5 .skillIcon5{width:46px}
+.spell5 b,.talent5 b{color:var(--aura);margin-right:8px}
+.spell5 small,.pick5 small{font:13px system-ui;color:#c2d6da}
+.spell5 p,.talent5{font:15px/1.42 system-ui;color:#e2eeee;margin:4px 0 0}
+.talent5{padding:10px 12px;border-radius:8px;background:#04132280}
+.pick5{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#pick5{padding:10px 17px;background:linear-gradient(#ffe399,#eaaa55);color:#39210f;font-weight:bold;border-radius:6px}
+#battle .gem4 .skillIcon5{position:absolute;inset:4%;width:92%;height:92%}
+#skills4{gap:1.45vw}
+#skills4 button{font-size:clamp(12px,1.18vw,20px)}
+#skills4 .gem4{width:clamp(50px,min(7vw,11vh),120px)}
+#report4{--aura:#fadd91}
+#report4 .spell5{padding:5px 0}
+#report4 .spell5 p{font-size:13px;margin:2px 0}
+#report4 .spell5 small{display:inline}
+#report4 .spell5 .skillIcon5{width:35px}
+#report4 .recap5{color:#a9f4df;font:14px/1.5 system-ui}
+#run5{position:absolute;left:3%;bottom:calc(5% + 53px);text-align:left;border-left:2px solid #ffd88b;background:linear-gradient(90deg,#071729da,transparent);padding:6px 36px 6px 10px;font-size:clamp(13px,1vw,18px);text-shadow:0 1px 3px #061923}
+#run5 strong{color:#ffd58a;display:block;padding-bottom:3px}
+#battle #ctl4 button{padding:9px 12px}
+#battle #runBtn5{border-radius:6px}
+#battle .foot5{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+#battle .foot5 button{font-size:15px;padding:8px 12px}
+#battle #report4 footer{flex-wrap:wrap}
+@media(max-width:760px){
+ #select5{font-size:12px;left:3%;top:calc(3% + 23vw)}
+ .tabs5 button{flex-direction:column;gap:4px}
+ #schools5{padding:17px 14px}
+ .preview5{grid-template-columns:1fr;gap:4px;margin:6px 0 14px}.portrait5{min-height:0;height:153px}.portrait5 canvas{height:120px;width:120px;margin-bottom:25px}.spirit5{height:148px;width:148px;left:calc(50% - 114px);top:0}.portrait5 strong{font-size:19px}
+ .spell5 p,.talent5{font-size:13px}.spell5 .skillIcon5{width:36px}.spell5 b{font-size:16px}.spell5{padding:6px 0}.pick5 button{white-space:nowrap;font-size:15px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #select5{top:calc(3% + 82px);font-size:12px}
+ #run5{bottom:calc(5% + 36px);font-size:11px}
+ #battle #ctl4 button{padding:6px 7px;font-size:12px}
+ #skills4 .gem4{width:clamp(39px,12vh,64px)}
+}
+@media(max-aspect-ratio:4/5){
+ #skills4{gap:5vw;bottom:11%}#skills4 .gem4{width:16vw}
+ #ctl4{gap:6px}#battle #ctl4 button{font-size:13px;padding:7px}
+ #run5{left:50%;transform:translateX(-50%);text-align:center;width:97%;bottom:26%;font-size:12px;padding:4px;border:0;background:#09162380;border-radius:20px}
+ #run5 strong{display:inline;margin-right:8px}
+}
+@media(max-aspect-ratio:4/5){
+ #battle #run5{bottom:25%;font-size:11px}
+ #battle #skills4{bottom:10%;gap:4.2vw}
+ #battle #skills4 button{font-size:clamp(10px,2.9vw,15px)}
+ #battle #skills4 .gem4{width:min(16vw,9dvh)}
+}
+@media (min-width:761px) and (max-height:660px){#select5{top:115px}}
