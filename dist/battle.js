@@ -223,7 +223,7 @@ const Battle=(()=>{
    bars[i].querySelector('span').textContent=i?(trial?'Thủ lĩnh':paths5[u.k].short):'⚔ '+rating(power);
   }
   updateHUD(true);say('Đang vào trận…');
-  try{await Promise.all([avatars5[match.units[0].k],summon5,sheets[2],trial?sheets[1]:avatars5[match.units[1].k]].map(im=>im.decode()))}
+  try{await Promise.all([avatars5[match.units[0].k],...match.units.filter(u=>u.k>=0).map(u=>familiar8.sheet(u.k)),sheets[2],trial?sheets[1]:avatars5[match.units[1].k]].map(im=>im.decode()))}
   catch{if(token===stamp){close();toast('Không tải được hình ảnh. Hãy thử lại.')}return}
   if(token!==stamp)return;
   loading=false;say(run?.farming?'Tự động farm':'Khai chiến',1.1);resume()

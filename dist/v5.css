@@ -63,3 +63,8 @@
  #battle #skills4 .gem4{width:min(16vw,9dvh)}
 }
 @media (min-width:761px) and (max-height:660px){#select5{top:115px}}
+#demo8{position:absolute;z-index:2;top:1%;right:1%;padding:6px 11px;font:600 13px system-ui;background:#061929eb;border:1px solid var(--aura);color:#fff2c5;border-radius:20px;box-shadow:0 2px 9px #041014}
+#demo8:hover{color:var(--aura)}
+.demo8 .spirit5{display:none}
+.portrait5.demo8 canvas{width:100%;height:auto;aspect-ratio:780/580;max-height:300px;object-fit:contain;margin-bottom:34px}
+@media(max-width:680px){.portrait5.demo8 canvas{height:140px;margin-bottom:16px}#demo8{font-size:11px;padding:4px 7px}}

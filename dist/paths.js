@@ -43,17 +43,40 @@ function setup5(){
  let button=document.createElement('button');button.id='select5';document.querySelector('main').append(button);
  let dialog=document.createElement('dialog');dialog.id='schools5';document.body.append(dialog);
  function refresh(){let k=school5();button.innerHTML=ability5(k,3)+'<span>Chọn phái · '+paths5[k].short+'</span> ❯'}
+ let previewFrame;
+ dialog.addEventListener('close',()=>cancelAnimationFrame(previewFrame));
  function show(k){
+ cancelAnimationFrame(previewFrame);
  const p=paths5[k];dialog.style.setProperty('--aura',p.hue);
- dialog.innerHTML='<button class="exit5" aria-label="Đóng">×</button><h3>Chọn môn phái</h3><div class="tabs5">'+paths5.map((d,i)=>'<button data-path="'+i+'" style="--color:'+d.hue+'" class="'+(k===i?'selected':'')+'">'+ability5(i,3)+'<span>'+(i===3?'Tán Tu':d.short)+'</span></button>').join('')+'</div><div class="preview5"><div class="portrait5"><div class="spirit5" style="background-position:'+(k%2)*100+'% '+Math.floor(k/2)*100+'%"></div><canvas width="450" height="450"></canvas><strong>'+p.name+'</strong></div><div>'+book5(k)+'</div></div><div class="pick5"><small>Đổi miễn phí · Giữ nguyên trang bị và tiến độ</small><button id="pick5">'+(school5()===k?'Đang sử dụng':'Chọn '+p.name)+'</button></div>';
+ dialog.innerHTML='<button class="exit5" aria-label="Đóng">×</button><h3>Chọn môn phái</h3><div class="tabs5">'+paths5.map((d,i)=>'<button data-path="'+i+'" style="--color:'+d.hue+'" class="'+(k===i?'selected':'')+'">'+ability5(i,3)+'<span>'+(i===3?'Tán Tu':d.short)+'</span></button>').join('')+'</div><div class="preview5"><div class="portrait5"><div class="spirit5" style="background-position:'+(k%2)*100+'% '+Math.floor(k/2)*100+'%"></div><canvas width="450" height="450"></canvas><button id="demo8">▷ Xem tuyệt kỹ</button><strong>'+p.name+'</strong></div><div>'+book5(k)+'</div></div><div class="pick5"><small>Đổi miễn phí · Giữ nguyên trang bị và tiến độ</small><button id="pick5">'+(school5()===k?'Đang sử dụng':'Chọn '+p.name)+'</button></div>';
  dialog.querySelector('.exit5').onclick=()=>dialog.close();
  dialog.querySelectorAll('[data-path]').forEach(el=>el.onclick=()=>show(+el.dataset.path));
  let c=dialog.querySelector('canvas').getContext('2d'),im=avatars5[k];
  im.decode().then(()=>{let rect=crops5[k][0],r=415/Math.max(rect[2],rect[3]);c.drawImage(im,...rect,225-rect[2]*r/2,440-rect[3]*r,rect[2]*r,rect[3]*r)}).catch(()=>{});
+ const play=dialog.querySelector('#demo8');
+ play.onclick=async()=>{
+  if(dialog.querySelector('.demo8')){show(k);return}
+  play.disabled=true;
+  try{await familiar8.sheet(k).decode()}catch{play.disabled=false;toast('Không tải được linh thú');return}
+  if(!dialog.open||!play.isConnected)return;
+  play.disabled=false;play.textContent='‹ Nhân vật';
+  const area=dialog.querySelector('.portrait5');area.classList.add('demo8');
+  let canvas=c.canvas;canvas.width=780;canvas.height=580;
+  const paint=spiritArt(c),start=performance.now(),u={k,side:1,x:277,y:490},v={x:569,y:460};
+  const f={u,v,m:4},impact={...f,hit:true,x:v.x,y:348,crit:false};
+  function animate(now){
+   if(!dialog.open||!canvas.isConnected)return;
+   let q=((now-start)%2330)/2110;
+   c.clearRect(0,0,780,580);
+   if(q<1)paint(f,q,250,780,580,490,a=>a,true);
+   if(q>=.64&&q<.95)paint(impact,(q-.64)/.31,250,780,580,490,a=>a,false);
+   previewFrame=requestAnimationFrame(animate)
+  }
+  animate(start)
+ };
  $('#pick5').onclick=()=>{state.school=k;mark();update(true);refresh();dialog.close();toast('Môn phái · '+p.name)}
  }
  button.onclick=()=>{show(school5());dialog.showModal()};
  refresh();window.addEventListener('storage',refresh)
 }
 const avatars5=[0,1,2,3].map(i=>{let im=new Image();im.src='class'+i+'.png';return im});
-const summon5=new Image();summon5.src='summons.png';

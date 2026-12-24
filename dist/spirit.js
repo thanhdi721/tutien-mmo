@@ -1,4 +1,46 @@
 'use strict';
+// Anchors on the muzzle/beak, recorded at half resolution within a 362px cell.
+// Pin the contact point instead of centering bounding boxes of changing length.
+const familiar8=(()=>{
+ const heads=[
+  [[164,77],[161,72],[153,36],[150,27],[155,42],[160,60],[168,76],[172,81],[172,107],[171,122],[166,139],[166,136]],
+  [[168,74],[167,72],[167,71],[165,71],[166,56],[167,56],[168,56],[166,56],[166,57],[167,56],[168,71],[170,119]],
+  [[171,88],[172,87],[171,106],[166,119],[151,61],[149,48],[155,45],[156,44],[166,70],[163,102],[162,106],[168,115]],
+  [[163,97],[157,66],[155,46],[157,35],[160,37],[156,37],[157,45],[174,53],[176,52],[174,56],[174,74],[173,87]]
+ ];
+ // Non-uniform timing: hold anticipation, accelerate into contact at .64, recover.
+ const keys=[
+  [[0,0],[.068,1],[.14,2],[.215,3],[.31,4],[.385,5],[.448,6],[.503,7],[.552,8],[.60,9],[.64,10],[.71,11],[.79,10],[.86,9],[.93,8],[1,7]],
+  [[0,0],[.035,1],[.07,2],[.105,3],[.16,4],[.19,5],[.225,6],[.26,7],[.293,1],[.325,8],[.36,9],[.402,8],[.435,1],[.467,5],[.50,6],[.535,7],[.563,10],[.608,11],[.68,11],[.74,10],[.78,8],[.827,9],[.89,4],[.93,5],[.97,6],[1,7]],
+  [[0,0],[.07,1],[.14,2],[.225,3],[.30,4],[.37,5],[.435,6],[.505,7],[.59,8],[.64,9],[.72,10],[.805,11],[.89,3],[.97,4],[1,5]],
+  [[0,0],[.063,1],[.129,2],[.205,3],[.286,4],[.38,5],[.478,6],[.565,7],[.647,8],[.718,9],[.81,10],[.915,11],[1,0]]
+ ];
+ const images=[];
+ function sheet(k){
+  if(!images[k]){let im=new Image();im.src='spirit'+k+'.webp';images[k]=im}
+  return images[k]
+ }
+ function draw(c,k,q,x,y,size,angle){
+  let keysFor=keys[k],i=0;
+  while(i<keysFor.length-2&&q>=keysFor[i+1][0])i++;
+  const [start,a]=keysFor[i],[end,b]=keysFor[i+1],z=(q-start)/(end-start);
+  let blend=Math.min(1,Math.max(0,(z-.57)/.43));blend*=blend*(3-2*blend);
+  const im=sheet(k),opacity=c.globalAlpha;
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(size/362,size/362);
+  function cel(j,alpha){
+   if(alpha<=.001)return;
+   const left=k===2&&j===6?-15:0,right=k===2&&j===5?-15:0,w=362+right-left;
+   let [hx,hy]=heads[k][j];
+   c.globalAlpha=opacity*alpha;
+   c.drawImage(im,j%4*362+left,Math.floor(j/4)*362, w,362,left-hx*2,-hy*2,w,362)
+  }
+  if(a===b)cel(a,1);
+  else{cel(a,1-blend*blend);cel(b,blend)}
+  c.restore()
+ }
+ return {sheet,draw}
+})();
+
 // All distances are in fighter heights. The local x-axis points to the opponent.
 function spiritArt(c){
  const {sin,cos,PI:P,min,max,pow}=Math,T=P*2;
@@ -108,27 +150,43 @@ function spiritArt(c){
    fade(.3+.7*p,()=>{for(let j=-1;j<=1;j++)lightning(j*1.1,-2.1,q,j);glow(0,0,.28,light,4)})
   }
  }
- function summon(k,q,D,Y,U,W,H){
-  let p=ease((q-.32)/.32),size=min(1.75,W/U*.58,H/U*.575),x=p*(D-size*.29),y=-.345-.145*sin(P*q)+p*(Y+.47);
-  at(0,-.23,0,()=>{fade(1-p,()=>{seal(size*.51*out(q*4),q*1.7);glow(0,0,size*.64,ink)})});
-  if(q<.52)for(let i=0;i<5;i++){
-   let a=i*T/5+q*4;at(0,-.23,a,()=>{swirl(size*.55,0,1,.04);if(!k)blade(size*.54,0,-P/2,.4)})
+ function summon(k,q,D,Y,U,W,H,f){
+  // Lock the landing point after contact even if the target starts a new dash.
+  if(q>=.64){
+   if(!f.land)f.land=[D,Y];
+   [D,Y]=f.land
   }
-  for(let j=0;j<5;j++)trail(t=>{
-   let a=j*1.26+t*4+q*9;return [x*t-.56*(1-t),y*t-.34*(1-t)+(.16+.23*(1-t))*sin(a)-.26*sin(P*t)]
-  },.024+j*.008,j%2?light:gold);
-  at(x,y,(k===1?-.21:0)+.18*p-.1*sin(q*9),()=>{
-   let s=size*(.61+.39*out(q*4)+.09*sin(P*p));
-   glow(0,0,s*.68,ink);let S=summon5.width/2,B=summon5.height/2;
-   c.globalCompositeOperation='source-over';
-   c.drawImage(summon5,k%2*S,Math.floor(k/2)*B,S,B,-s*.5,-s*.5,s,s);
-   c.globalCompositeOperation='lighter';
-   for(let i=0;i<2;i++)swirl(s*.49,q*7+i*P,2.7,.049,.71,i?gold:light)
-  });
-  if(k===2&&q>.44)at(D,Y,0,()=>lightning(-.45,-1.8,q,3));
-  if(k===3)at(x,y,0,()=>swirl(size*.47,-q*10,4,.09,.38,gold));
-  if(k===1)for(let i=-3;i<=3;i++)at(x-.34,y+i*.12,i*.19,()=>trail(t=>[t*.64-.64,.06*sin(t*P)],.043,gold));
-  if(!k&&q>.32)for(let i=-2;i<=2;i++)blade(x+.55,y+i*.21,.14+i*.07,.62)
+  const wind=ease(q/.26),p=ease((q-[.295,.318,.304,.416][k])/[.345,.322,.336,.224][k]);
+  const exit=ease((q-.64)/.36),flight=sin(P*p),beat=sin(23*q);
+  const size=min(1.62,W/U*.58,H/U*.556)*(.76+.24*out(q*4)+.12*flight);
+  const originX=[.55,.55,.57,.61][k]-.15*wind;
+  const rise=[-.50-.34*wind,-.63+.085*beat,-.24+.16*sin(wind*P)-.21*wind,-.19-.68*wind][k];
+  const x=originX*(1-p)+(D+(k===2?-.045:.03))*p+exit*[.34,.64,.18,-.58][k];
+  const y=rise*(1-p)+p*(Y+[.015,.02,-.18,-.025][k])+exit*[-.53,-.79,.19,.21][k]-flight*[.22,.29,.43,.08][k];
+  const angle=[.075*sin(13*q),-.075+.085*beat,-.08*flight,.34*p-.20*exit][k];
+  const cx=x-size*.39,cy=y+size*(k===3?.29-.19*p:k===0?.23-.47*p:k===1?.08-.18*p:.04);
+  at(0,-.23,0,()=>fade(1-p,()=>{seal(size*.51*out(q*4),q*1.7);glow(0,0,size*.64,ink)}));
+  if(q<.52)fade(1-p,()=>{for(let i=0;i<5;i++){
+   let a=i*T/5+q*4;at(0,-.23,a,()=>{swirl(size*.55,0,1,.035);if(!k)blade(size*.54,0,-P/2,.4)})
+  }});
+  fade(.24+.62*flight,()=>{for(let j=0;j<4;j++)trail(t=>{
+   let a=j*1.56+t*4+q*9;return [cx*t-.63*(1-t),cy*t-.34*(1-t)+(.14+.18*(1-t))*sin(a)-.23*sin(P*t)]
+  },.022+j*.006,j%2?light:gold)});
+  glow(cx,cy,size*.62,ink);
+  if(k===2&&q>.46&&q<.71)at(D,Y,0,()=>lightning(-.45,-1.8,q,3));
+  if(k===3)at(cx,cy+.23,0,()=>swirl(size*.43,-q*10,4,.058,.28,gold));
+  if(k===1)fade(.46,()=>{for(let i=-2;i<=2;i++)trail(t=>[cx-.86+.67*t,cy+i*(.18-.15*t)+.08*sin(5*t+beat+i*.45)],.023,gold)});
+  if(k===0&&q>.32&&q<.69)fade(flight,()=>{for(let i=-2;i<=2;i++)blade(x+.12,y+i*.18,.14+i*.07,.56)});
+  c.save();c.globalCompositeOperation='source-over';
+  familiar8.draw(c,k,q,x,y,size,angle);c.restore();
+  // Elemental accents follow the actual face and paws, leaving silhouettes clear.
+  if(k===0)for(let j of [-1,1])trail(t=>[x-.07-.67*t,y+.024+j*.055*t+.08*t*sin(8*t-17*q)],.009,gold);
+  if(k===1)for(let j=0;j<16;j++){
+   let age=(q*2.3+rnd(j))%1;fade(1-age,()=>flare(cx-age*.92,cy+age*(rnd(j+9)-.5)*.8,.035+.07*age,.45))
+  }
+  if(k===2&&q>.47&&q<.76)fade(sin(P*(q-.47)/.29),()=>{for(let i=-1;i<=1;i++)
+   trail(t=>[x-.28+t*.58+i*.083,y-.2+t*t*.76-i*.045],.037,gold)});
+  if(k===3&&q>.32&&q<.67)fade(sin(P*(q-.32)/.35),()=>{glow(x,y+.08,.17,light);flare(x-.06,y-.02,.13,0)})
  }
  return (f,q,U,W,H,base,pos,back)=>{
   let {u,v,m,hit}=f,k=u.k<0?4:u.k,A=pos(u),B=pos(v),dir=A.side;
@@ -141,7 +199,7 @@ function spiritArt(c){
   c.save();c.translate(hit?f.x:A.x,hit?f.y:A.y-U*.45);c.scale(dir*U,U);c.globalCompositeOperation='lighter';c.lineJoin='round';
   if(hit)blast(k,q,m,f.crit);
   else fade(alpha,()=>{
-   if(m===4)summon(k,q,D,Y,U,W,H);
+   if(m===4)summon(k,q,D,Y,U,W,H,f);
    else if(m===3)at(D,Y,0,()=>storm(k,q));
    else if(m===2)ward(k,q);
    else{
