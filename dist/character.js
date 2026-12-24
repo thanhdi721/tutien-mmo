@@ -21,16 +21,16 @@ function gearPower(s){return s.worn.reduce((a,id,k)=>a+tierPower(equipped(s,k)),
 const rating=n=>fmt(n*10000);
 function attr(k,n){return k===0?fmt(n*180000):k===2?fmt(n*6000):k===1||k===3?rating(n):pct(n*.06)}
 function pct(n){return Math.min(n,99).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%'}
-function parts(){return [['Tu luyện',80+lv*30],['Trang bị',gearPower(state)],['Công pháp',state.book*20],['Tông môn',state.sect*15],['Linh dịch',state.bless*5]]}
+function parts(){return [['Tu luyện',80+lv*30],['Trang bị',gearPower(state)],['Công pháp',state.book*20],['Tông môn',state.sect*15],['Linh dịch',state.bless*5],['Tiên khí',bonus9(state).score]]}
 function combatStats(){
  const a=slots.map((_,i)=>tierPower(equipped(state,i))),base=lv+1;
- return augment5({
+ return apply9(augment5({
  hp:(900+base*150+a[0]*15+state.bless*75)*12000,mp:(320+base*60+a[2]*6+state.book*40)*1000,
  atk:(65+base*14+a[1]+state.book*10)*10000,def:(35+base*7+a[3]+state.sect*6)*10000,
  hit:Math.min(99,95+a[5]*.06),dodge:Math.min(65,3+a[4]*.06),crit:Math.min(95,23+a[6]*.06),res:Math.min(85,2+a[7]*.06),
  critical:175+state.book*2,drain:Math.min(40,3+state.sect*.5),bonus:Math.min(99,a[9]*.06),guard:Math.min(70,a[8]*.06),
  speed:Math.min(250,100+base*.5),pierce:Math.min(90,state.book*.8),counter:Math.min(65,5+state.sect*.7),tenacity:Math.min(90,base*.45)
- },school5())}
+ },school5()))}
 function stats(){
  const labels=['Sinh lực','Linh lực','Công kích','Phòng thủ','Chính xác','Né tránh','Bạo kích','Kháng bạo','Sát thương bạo','Hút máu','Tăng sát thương','Giảm sát thương','Tốc độ đánh','Xuyên giáp','Phản đòn','Kháng hiệu ứng'];
  return Object.values(combatStats()).map((value,i)=>[labels[i],i<4?fmt(value):pctBig(Math.round(value*100)/100)])
@@ -61,7 +61,7 @@ function inventory(){
  return '<div class="sort">'+['Tất cả','Trang bị','Vật phẩm'].map((x,i)=>btn('filter'+i,x,filter===i?'sel':'')).join('')+'<span>'+used()+' / 40</span></div><div class="cells">'+cells.join('')+'</div>'+(count?'':'<p>Chưa có vật phẩm trong nhóm này.</p>')+'<div class="tools">'+btn('auto','Mặc nhanh','primary')+btn('sort','Tách đồ yếu')+'</div><p class="note">Mũi tên xanh đánh dấu món tăng lực chiến. Chọn từng món để xem và thay đồ. Ấn và huy chương không chiếm ô.</p>'
 }
 function overview(){
- return '<div class="who"><img src="face.png" alt=""><div><strong>Thanh Dĩ</strong><span>'+paths5[school5()].short+' · '+rank+'　·　Cấp '+(lv+1)+'</span></div></div><div class="soul">'+tile('Tu vi','<span id="now">'+fmt(tu)+' / 2.000</span>')+'<div class="soulbar"><i style="width:'+tu/20+'%"></i></div>'+tile('Đột phá sau','<span id="timer">'+timeStr(2000-tu)+'</span>')+'</div><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Lực chiến theo nguồn</h4>'+parts().map(([n,v])=>'<div class="source">'+n+'<span><i style="width:'+100*v/power+'%"></i></span><b>'+rating(v)+'</b></div>').join('')+'<div class="tools">'+btn('section1','Xem chỉ số')+btn('section2','Mở túi đồ','primary')+'</div>'
+ return '<div class="who"><img src="face.png" alt=""><div><strong>'+hero9()+'</strong><span>'+paths5[school5()].short+' · '+rank+'　·　Cấp '+(lv+1)+'</span></div></div><div class="soul">'+tile('Tu vi','<span id="now">'+fmt(tu)+' / 2.000</span>')+'<div class="soulbar"><i style="width:'+tu/20+'%"></i></div>'+tile('Đột phá sau','<span id="timer">'+timeStr(2000-tu)+'</span>')+'</div><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Lực chiến theo nguồn</h4>'+parts().map(([n,v])=>'<div class="source">'+n+'<span><i style="width:'+100*v/power+'%"></i></span><b>'+rating(v)+'</b></div>').join('')+'<div class="tools">'+btn('section1','Xem chỉ số')+btn('section2','Mở túi đồ','primary')+'</div>'
 }
 function allStats(){
  return '<h4>Thuộc tính cơ bản</h4><div class="dataGrid">'+stats().slice(0,4).map(r=>tile(...r)).join('')+'</div><h4>Thuộc tính nâng cao</h4><div class="dataGrid">'+stats().slice(4).map(r=>tile(...r)).join('')+'</div><h4>Hành trình</h4>'+tile('Tông môn',state.sect?'Thanh Vân Tông · Bậc '+state.sect:'Chưa gia nhập')+tile('Tháp Trấn Yêu','Đã qua '+state.trial+' tầng')+tile('Đấu trường',state.wins+' trận thắng')+tile('Thời gian tu luyện','<span id="age">'+timeStr(elapsed)+'</span>')+'<p class="note">Chỉ số được chốt khi vào trận. Linh lực dùng để thi triển kỹ năng. Kháng hiệu ứng giúp tránh choáng.</p>'

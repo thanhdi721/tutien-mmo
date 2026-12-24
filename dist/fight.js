@@ -13,7 +13,7 @@ function challenger(tower,n){
 class Fight {
  constructor(stats,tower,n,emit,random=Math.random,school=0){
   this.tower=tower;this.n=n;this.emit=emit;this.rng=random;this.time=0;this.done=false;this.auto=true;this.queue=[];this.manual=0;
-  this.units=[{name:'Thanh Dĩ',...stats},challenger(tower,n)].map((s,i)=>({
+  this.units=[{name:hero9(),...stats},challenger(tower,n)].map((s,i)=>({
    s,i,k:i?(tower?-1:(school+1+n)%4):school,hp:s.hp,mp:s.mp,cd:[0,0,0,0,0],revived:false,burn:0,nextTick:0,fortify:0,drain:0,ready:1+i*.48,stunned:0,guard:0,action:null,
    damage:0,healed:0,crits:0,misses:0,peak:0,flash:0
   }));if(!tower)augment5(this.units[1].s,this.units[1].k)
@@ -50,14 +50,14 @@ class Fight {
  impact({u,v,m,first}){
   if(m===2){if(u.k===3)u.drain=this.time+4;
    else u.guard=this.time+(u.k===2?3:u.k===1?2:2.7);
-   this.heal(u,u.s.hp*([.20,.32,.15,.18][u.k]||.215));this.emit('shield',u);return}
+   this.heal(u,u.s.hp*([.20,.32,.15,.18][u.k]||.215)*skillScale9(u,m));this.emit('shield',u);return}
   const a=u.s,d=v.s;
   if(!this.chance(clamp4(a.hit-d.dodge+(m>=3?12:0),22,100))){v.misses++;this.emit('miss',v);return}
   let crit=this.chance(clamp4(a.crit-d.res,0,100));
   let defense=d.def*(1-a.pierce/100);
   if(u.k===0&&m===4)defense*=.35;
   const multiplier=u.k<0?[1,.81,0,2.88][m]:u.k===3&&m===4&&v.burn>this.time?5.1:series5[u.k][m];
-  let raw=(a.atk*multiplier+(u.k===2&&m===4?a.def:0))*(.94+.12*this.rng())*(crit?a.critical/100:1);
+  let raw=skillScale9(u,m)*(a.atk*multiplier+(u.k===2&&m===4?a.def:0))*(.94+.12*this.rng())*(crit?a.critical/100:1);
   let hit=Math.max(1,Math.round(raw*a.atk/(a.atk+.74*defense)*(1+a.bonus/100)*(1-d.guard/100)*(v.guard>this.time?(v.k===2?.22:v.k===1?.6:.36):1)));
   let actual=Math.min(hit,v.hp);v.hp-=actual;u.damage+=actual;u.peak=Math.max(hit,u.peak);
   v.flash=this.time+.122;if(crit)u.crits++;

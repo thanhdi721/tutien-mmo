@@ -86,6 +86,7 @@ const Battle=(()=>{
   c.save();c.fillStyle='#030c1c99';c.beginPath();c.ellipse(x,base,unit*.42,unit*.066,0,0,tau);c.fill();
   let col=animal?'#ff7553':paths5[u.k].hue;c.shadowColor=col;c.shadowBlur=10;ring(x,base,unit*.46,col,.16);
   c.shadowBlur=0;
+  if(!u.i&&state.dao.skin===3)Gate.feather(c,x,y-unit*.51,unit*1.43,t);
   c.translate(x,y);c.rotate(angle);if(!animal)c.scale(side,1);
   if(!pose)c.translate(0,sin(t*4+u.i)*unit*.009);
   if(u.flash>t)c.filter='brightness(1.38)';
@@ -95,6 +96,7 @@ const Battle=(()=>{
    const seq=u.action?.m>=2?[0,8,8,9,9,10,10,10,10,11,11,0]:[0,1,2,3,4,5,6,6,7,3,2,1,0];
    let frame=seq[min(seq.length-1,Math.floor(q*seq.length))];
    if(!u.hp)frame=8;
+   if(!u.i)c.filter=(u.flash>t?"brightness(1.38) ":"")+(state.dao.skin?Gate.tint(state.dao.skin):"brightness(1)");
    const row=crops5[u.k],r=row[frame],size=unit/row[0][3];
    h=r[3]*size;w=r[2]*size;
    if(frame>=1&&frame<=3){

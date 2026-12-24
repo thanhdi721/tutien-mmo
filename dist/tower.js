@@ -22,6 +22,8 @@ class TowerRun {
    if(used()<40||s.goods[2]){s.goods[2]++;prize+=' · +1 rương'}
    else amount+=15
   }
+  if(s.dao&&(first||Math.random()<.25)){let g=Math.floor(Math.random()*3);s.dao.gems[g]++;prize+=" · +1 "+gem9[g]}
+  if(first||Math.random()<.35){s.goods[1]++;prize+=" · +1 tinh thạch"}
   this.coins+=amount;this.wins++;s.rewards+=amount;
   return '+'+amount+' linh thạch · '+prize
  }

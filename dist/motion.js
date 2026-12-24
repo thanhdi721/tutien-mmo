@@ -41,8 +41,8 @@ function makeRig(gl){
  p=(p-vec2(836.,382.))*(1850./(1850.-z))+vec2(836.,382.);
  gl_Position=vec4((p/size*2.-1.)*vec2(1.,-1.),0.,1.);
  }`);
- shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D picture;varying vec2 uv;
- void main(){gl_FragColor=texture2D(picture,uv);}`);
+ shader(gl.FRAGMENT_SHADER,`precision mediump float;uniform sampler2D picture;uniform vec3 dye;varying vec2 uv;
+ void main(){vec4 col=texture2D(picture,uv); vec2 d=abs(uv-vec2(.5,.466)); float mask=(1.-smoothstep(.19,.26,d.x))*(1.-smoothstep(.16,.216,d.y)); float blue=smoothstep(.015,.16,col.b-col.r);gl_FragColor=vec4(mix(col.rgb,dye*(col.g+.15),mask*blue*step(.01,dye.r)),1.);}`);
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('rig');
  gl.useProgram(program);
  let points=[],indices=[],nx=168,ny=96;
@@ -55,8 +55,8 @@ function makeRig(gl){
  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
  for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
- let time=gl.getUniformLocation(program,'t');
- return t=>{gl.viewport(0,0,W,H);gl.uniform1f(time,t);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)}
+ let dye=gl.getUniformLocation(program,"dye");let time=gl.getUniformLocation(program,'t');
+ return t=>{gl.uniform3fv(dye,[[0,0,0],[1.65,.2,.15],[1.1,.36,1.65],[1.55,1,.22]][state.dao.skin]);gl.viewport(0,0,W,H);gl.uniform1f(time,t);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0)}
 }
 function softRig(c){
  // Local feathered layers keep the architecture and feet still.

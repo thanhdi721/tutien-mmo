@@ -1,8 +1,8 @@
 "use strict";
 const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString('vi-VN'),box=$('dialog'),names=['Trang bị','Túi đồ','Công pháp','Phó bản','Đấu trường','Tông môn','Thông tin cá nhân','Hoạt động','Tu luyện','Nhiệm vụ ngày','Linh thú tầm bảo'];
-const key='tinhTam_v1',initial={start:Date.now(),spent:0,rewards:0,armor:1,book:1,trial:0,wins:0,sect:0,gifts:[],last:0};
+const key=window.gameKey,initial={start:Date.now(),spent:0,rewards:0,armor:1,book:1,trial:0,wins:0,sect:0,gifts:[],last:0};
 let state,ok=true,away=0,tab=-1,timeoutId,lastTick=-1;
-try{state=JSON.parse(localStorage.getItem(key))||initial}catch{ok=false;state=initial}
+try{state=JSON.parse(localStorage.getItem(key))||window.newHero||initial}catch{ok=false;state=window.newHero||initial}
 
 function daily(){state.blade??=0;state.amulet??=0;
  let today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
@@ -19,12 +19,12 @@ function timeStr(sec){return (sec>=3600?Math.floor(sec/3600)+' giờ ':'')+(sec>
 function update(force=false){
  elapsed=Math.max(0,Math.floor((Date.now()-state.start)/1000));
  if(!force&&elapsed===lastTick)return;
- daily();wardrobe(state);let total=1248+elapsed,prev=lv;
+ daily();wardrobe(state);init9(state);let total=1248+elapsed+state.dao.xp,prev=lv;
  lv=2+Math.floor(total/2000);tu=total%2000;
  let realm=Math.floor(lv/9);
  rank=(realms[realm]||'Thiên Tiên')+' · Tầng '+(realm>=10?lv-89:lv%9+1);
  if(lastTick>=0&&prev<lv)toast('Đột phá thành công • '+rank);
- lastTick=elapsed;
+ lastTick=elapsed;$('#profile strong').textContent=hero9();
  coins=100+Math.floor(elapsed/10)+state.rewards-state.spent;
  power=parts().reduce((a,v)=>a+v[1],0);
  $('#count').textContent=fmt(tu)+' / 2.000';$('#rank').textContent=rank;

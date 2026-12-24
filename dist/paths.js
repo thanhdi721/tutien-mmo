@@ -37,7 +37,7 @@ function ability5(k,n){
 }
 function book5(k){
  let p=paths5[k];
- return '<div class="talent5"><b>Nội tại · '+p.trait+'</b> '+p.passive+'</div>'+p.skills.map(([name,text],i)=>'<div class="spell5">'+ability5(k,i)+'<div><b>'+moves[i+1].key+' · '+name+'</b><small>'+moves[i+1].cool+'s · '+fmt(moves[i+1].mana)+' MP</small><p>'+text+'</p></div></div>').join('')
+ return '<div class="talent5"><b>Nội tại · '+p.trait+'</b> '+p.passive+'</div>'+p.skills.map(([name,text],i)=>'<div class="spell5">'+ability5(k,i)+'<div><b>'+moves[i+1].key+' · '+name+'</b><small>'+moves[i+1].cool+'s · '+moves[i+1].mana.toLocaleString("vi-VN")+' MP</small><p>'+text+'</p></div></div>').join('')
 }
 function setup5(){
  let button=document.createElement('button');button.id='select5';document.querySelector('main').append(button);

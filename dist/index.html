@@ -31,12 +31,12 @@ dialog{color:#fff3d3;background:radial-gradient(ellipse at top,#205159,#0a252c 7
  #profile{font-size:clamp(9px,2.65vw,15px)}#progress{width:92%;font-size:clamp(16px,4.5vw,22px);padding:.4em 9% .6em;bottom:calc(var(--nav) + 1.6dvh)}#toast{bottom:calc(var(--nav) + 13dvh)}#reward{left:59%;top:25%}
 }
 @media(max-height:520px) and (orientation:landscape){#profile{font-size:8px}#progress{font-size:14px;padding-top:0;padding-bottom:4px}#toast{bottom:calc(var(--nav) + 14vh)}}
-</style><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="character.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="v5.css"></head>
-<body><main>
+</style><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="character.css"><link rel="stylesheet" href="battle.css"><link rel="stylesheet" href="v5.css"><link rel="stylesheet" href="cultivation.css"></head>
+<body><section id="gate9"></section><main inert>
 <div id="stage"><canvas id="art"></canvas><canvas id="spark"></canvas><div id="reward">+1 Tu vi</div></div>
 <button id="profile" data-page="6" aria-label="Thông tin cá nhân"><span id="portrait"></span><b id="level"></b><strong>Thanh Dĩ</strong><span id="rank"></span><span id="stats"></span></button>
 <div id="events" role="group" aria-label="Hoạt động tu luyện"><button id="daily" data-page="9"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Nhiệm vụ</b></button><button id="hunt" data-page="10"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Tầm bảo</b><small hidden></small></button><button id="activity" data-page="7"><i class="crest" aria-hidden="true"><i class="art6"></i></i><b>Hoạt động</b></button></div><button id="touch" aria-label="Tụ khí" title="Chạm để tụ khí"></button>
 <button id="progress" data-page="8"><span class="line"><span>Tu vi　<span id="count"></span></span><span id="rate">+1/giây</span></span><span class="track"><i></i></span></button>
 <nav></nav><div id="toast" role="status"></div></main>
 <dialog><button id="close" aria-label="Đóng">×</button><h2></h2><div id="wallet"></div><div id="panel"></div><div id="result" role="status"></div></dialog>
-<script src="frames5.js"></script><script src="paths.js"></script><script src="character.js"></script><script src="idle.js"></script><script src="motion.js"></script><script src="fight.js"></script><script src="tower.js"></script><script src="spirit.js"></script><script src="battle.js"></script></body></html>
+<script src="frames5.js"></script><script src="paths.js"></script><script src="gate.js"></script></body></html>
